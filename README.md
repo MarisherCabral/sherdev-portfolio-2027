@@ -1,22 +1,11 @@
 # Sher!Dev — Creative Developer Portfolio
 
-\<p align="center">
-&#x20; \<strong>Code meets creativity.\</strong>
-&#x20; \<br />
-&#x20; Designing with purpose. Developing with passion.
-\</p>
+**Code meets creativity.**  
+*Designing with purpose. Developing with passion.*
 
-\<p align="center">
-&#x20; A creative and interactive developer portfolio built to showcase projects, technical skills, professional experience, and the intersection of design and development.
-\</p>
+A creative and interactive developer portfolio built to showcase projects, technical skills, professional experience, and the intersection of design and development.
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/MarisherCabral/sherdev-portfolio-2027](https://github.com/MarisherCabral/sherdev-portfolio-2027)">GitHub Repository\</a>
-&#x20; ·
-&#x20; \<a href="[https://github.com/MarisherCabral](https://github.com/MarisherCabral)">GitHub Profile\</a>
-&#x20; ·
-&#x20; \<a href="[https://linkedin.com/in/marisher-cabral](https://linkedin.com/in/marisher-cabral)">LinkedIn\</a>
-\</p>
+[GitHub Repository](https://github.com/MarisherCabral/sherdev-portfolio-2027) · [GitHub Profile](https://github.com/MarisherCabral) · [LinkedIn](https://linkedin.com/in/marisher-cabral)
 
 ---
 
@@ -72,17 +61,17 @@ The project focuses on:
 
 ## Tech Stack
 
-| Technology   | Purpose                                   |
-| ------------ | ----------------------------------------- |
-| Next.js      | React framework and application structure |
-| React        | Component-based user interface            |
-| JavaScript   | Application logic                         |
-| Tailwind CSS | Styling and responsive layouts            |
-| Three.js     | 3D graphics and experiences               |
-| GSAP         | Animation and scroll interactions         |
-| Lenis        | Smooth scrolling                          |
-| Anime.js     | Animation utilities                       |
-| ESLint       | Code quality and linting                  |
+| Technology | Purpose |
+|---|---|
+| Next.js | React framework and application structure |
+| React | Component-based user interface |
+| JavaScript | Application logic |
+| Tailwind CSS | Styling and responsive layouts |
+| Three.js | 3D graphics and experiences |
+| GSAP | Animation and scroll interactions |
+| Lenis | Smooth scrolling |
+| Anime.js | Animation utilities |
+| ESLint | Code quality and linting |
 
 ## Getting Started
 
@@ -139,35 +128,13 @@ http://localhost:3000
 
 ### Available Commands
 
-**Start the development server**
-
-```bash
-npm run dev
-```
-
-**Build the application**
-
-```bash
-npm run build
-```
-
-**Start the production server**
-
-```bash
-npm run start
-```
-
-**Run ESLint**
-
-```bash
-npm run lint
-```
-
-**Prepare the hero image**
-
-```bash
-npm run hero-image
-```
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the application for production |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Checks the code using ESLint |
+| `npm run hero-image` | Runs the hero image preparation script |
 
 ## Project Structure
 
@@ -216,49 +183,43 @@ The project uses a modular structure to keep content, visual components, animati
 
 ### 1. Application Pages
 
-| File                  | Responsibility                                       |
-| --------------------- | ---------------------------------------------------- |
-| `src/app/page.js`     | Main homepage and section composition                |
-| `src/app/layout.js`   | Root layout, fonts, and page metadata                |
+| File | Responsibility |
+|---|---|
+| `src/app/page.js` | Main homepage and section composition |
+| `src/app/layout.js` | Root layout, fonts, and page metadata |
 | `src/app/globals.css` | Global styles, typography, colors, and design tokens |
-| `src/app/icon.svg`    | Browser tab icon                                     |
+| `src/app/icon.svg` | Browser tab icon |
 
 ### 2. Components
 
-Components are organized by their purpose.
-
-| Directory                  | Responsibility                         |
-| -------------------------- | -------------------------------------- |
-| `src/components/layout/`   | Navigation and shared layout elements  |
-| `src/components/sections/` | Main portfolio sections                |
-| `src/components/three/`    | Three.js scenes and 3D logo components |
-| `src/components/ui/`       | Reusable interface elements            |
+| Directory | Responsibility |
+|---|---|
+| `src/components/layout/` | Navigation and shared layout elements |
+| `src/components/sections/` | Main portfolio sections |
+| `src/components/three/` | Three.js scenes and 3D logo components |
+| `src/components/ui/` | Reusable interface elements |
 
 ### 3. Content Management
 
-Edit website content without searching through the entire component structure.
-
-| File                        | Content                       |
-| --------------------------- | ----------------------------- |
-| `src/content/hero.js`       | Hero section text             |
-| `src/content/about.js`      | About section content         |
-| `src/content/navigation.js` | Navigation links              |
-| `src/content/site.js`       | Website title and description |
+| File | Content |
+|---|---|
+| `src/content/hero.js` | Hero section text |
+| `src/content/about.js` | About section content |
+| `src/content/navigation.js` | Navigation links |
+| `src/content/site.js` | Website title and description |
 
 ### 4. Design System
 
-The global stylesheet contains the project's design tokens.
-
-| Customization          | Location                              |
-| ---------------------- | ------------------------------------- |
-| Brand colors           | `src/app/globals.css`                 |
+| Customization | Location |
+|---|---|
+| Brand colors | `src/app/globals.css` |
 | Heading and body fonts | `src/app/layout.js` and `globals.css` |
-| Typography sizes       | `globals.css`                         |
-| Spacing                | `globals.css`                         |
-| Button radius          | `globals.css`                         |
-| Content width          | `globals.css`                         |
-| Hero gradient          | `globals.css`                         |
-| Hero image positioning | `globals.css`                         |
+| Typography sizes | `globals.css` |
+| Spacing | `globals.css` |
+| Button radius | `globals.css` |
+| Content width | `globals.css` |
+| Hero gradient | `globals.css` |
+| Hero image positioning | `globals.css` |
 
 ### 5. Typography
 
@@ -277,8 +238,6 @@ Font assignments are controlled through CSS variables:
 To change the typography, load the desired font in `src/app/layout.js` and update the corresponding variables in `src/app/globals.css`.
 
 ### 6. Reusable Styling
-
-The project includes custom utility classes for consistent styling.
 
 **Typography**
 
@@ -316,14 +275,14 @@ It uses a custom SVG mark as the foundation for its 3D representation.
 
 ### Main Components
 
-| File                                           | Responsibility                      |
-| ---------------------------------------------- | ----------------------------------- |
-| `public/logo/sherdev-mark.svg`                 | Source logo shape                   |
-| `src/components/three/Logo3D.jsx`              | 3D logo model and material settings |
-| `src/components/three/LogoLights.jsx`          | Lighting configuration              |
-| `src/components/three/NavLogoScene.jsx`        | Spinning navigation logo            |
-| `src/components/three/TravellingLogoScene.jsx` | Main travelling 3D logo scene       |
-| `src/hooks/useLogoScrollJourney.js`            | Scroll-based logo movement          |
+| File | Responsibility |
+|---|---|
+| `public/logo/sherdev-mark.svg` | Source logo shape |
+| `src/components/three/Logo3D.jsx` | 3D logo model and material settings |
+| `src/components/three/LogoLights.jsx` | Lighting configuration |
+| `src/components/three/NavLogoScene.jsx` | Spinning navigation logo |
+| `src/components/three/TravellingLogoScene.jsx` | Main travelling 3D logo scene |
+| `src/hooks/useLogoScrollJourney.js` | Scroll-based logo movement |
 
 ### Logo Configuration
 
@@ -343,15 +302,15 @@ Logo colors are controlled through CSS variables in `globals.css`.
 
 Animation settings are centralized to make adjustments easier.
 
-| Configuration          | Purpose                            |
-| ---------------------- | ---------------------------------- |
-| `HERO_INTRO`           | Hero text entrance animation       |
-| `HERO_WORDMARK_SCROLL` | Hero wordmark scroll scaling       |
-| `SMOOTH_SCROLL`        | Lenis scrolling settings           |
-| `LOGO_MODEL`           | 3D logo model settings             |
-| `NAV_LOGO`             | Navigation logo animation          |
-| `LOGO_JOURNEY`         | Travelling logo animation          |
-| `RENDER_QUALITY`       | Rendering and performance settings |
+| Configuration | Purpose |
+|---|---|
+| `HERO_INTRO` | Hero text entrance animation |
+| `HERO_WORDMARK_SCROLL` | Hero wordmark scroll scaling |
+| `SMOOTH_SCROLL` | Lenis scrolling settings |
+| `LOGO_MODEL` | 3D logo model settings |
+| `NAV_LOGO` | Navigation logo animation |
+| `LOGO_JOURNEY` | Travelling logo animation |
+| `RENDER_QUALITY` | Rendering and performance settings |
 
 Additional animation logic is located in:
 
@@ -442,5 +401,7 @@ I enjoy building functional digital solutions, exploring creative interfaces, an
 
 ---
 
-\<p align="center">   \<strong>Sher!Dev\</strong>   \<br />   Code meets creativity.   \<br />   \<sub>Designed with purpose. Built with passion.\</sub> \</p>
-   Code meets creativity.   \<br />   \<sub>Designed with purpose. Built with passion.\</sub> \</p>
+**Sher!Dev**  
+*Code meets creativity.*
+
+*Designed with purpose. Built with passion.*d with purpose. Built with passion.\</sub> \</p>
