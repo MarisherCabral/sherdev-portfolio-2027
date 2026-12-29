@@ -443,3 +443,7 @@ I enjoy building functional digital solutions, exploring creative interfaces, an
 ---
 
 \<p align="center">   \<strong>Sher!Dev\</strong>   \<br />   Code meets creativity.   \<br />   \<sub>Designed with purpose. Built with passion.\</sub> \</p>
+<<<<<<< HEAD
+=======
+ca, so it shows Arial instead.
+>>>>>>> b23acc01359c64f5eddcc4fc4f754d3868d40a2b
