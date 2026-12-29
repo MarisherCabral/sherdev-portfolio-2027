@@ -114,7 +114,7 @@ git clone https://github.com/MarisherCabral/sherdev-portfolio-2027.git
 **2. Navigate to the project directory**
 
 ```bash
-cd sher_dev
+cd sherdev-portfolio-2027
 ```
 
 **3. Install dependencies**
@@ -139,35 +139,35 @@ http://localhost:3000
 
 ### Available Commands
 
+**Start the development server**
+
 ```bash
 npm run dev
 ```
 
-Starts the local development server.
+**Build the application**
 
 ```bash
 npm run build
 ```
 
-Builds the application for production.
+**Start the production server**
 
 ```bash
 npm run start
 ```
 
-Starts the production server.
+**Run ESLint**
 
 ```bash
 npm run lint
 ```
 
-Checks the code using ESLint.
+**Prepare the hero image**
 
 ```bash
 npm run hero-image
 ```
-
-Runs the script that prepares the hero image.
 
 ## Project Structure
 
@@ -227,12 +227,12 @@ The project uses a modular structure to keep content, visual components, animati
 
 Components are organized by their purpose.
 
-| Directory              | Responsibility                         |
-| ---------------------- | -------------------------------------- |
-| `components/layout/`   | Navigation and shared layout elements  |
-| `components/sections/` | Main portfolio sections                |
-| `components/three/`    | Three.js scenes and 3D logo components |
-| `components/ui/`       | Reusable interface elements            |
+| Directory                  | Responsibility                         |
+| -------------------------- | -------------------------------------- |
+| `src/components/layout/`   | Navigation and shared layout elements  |
+| `src/components/sections/` | Main portfolio sections                |
+| `src/components/three/`    | Three.js scenes and 3D logo components |
+| `src/components/ui/`       | Reusable interface elements            |
 
 ### 3. Content Management
 
@@ -316,14 +316,14 @@ It uses a custom SVG mark as the foundation for its 3D representation.
 
 ### Main Components
 
-| File                                       | Responsibility                      |
-| ------------------------------------------ | ----------------------------------- |
-| `public/logo/sherdev-mark.svg`             | Source logo shape                   |
-| `components/three/Logo3D.jsx`              | 3D logo model and material settings |
-| `components/three/LogoLights.jsx`          | Lighting configuration              |
-| `components/three/NavLogoScene.jsx`        | Spinning navigation logo            |
-| `components/three/TravellingLogoScene.jsx` | Main travelling 3D logo scene       |
-| `src/hooks/useLogoScrollJourney.js`        | Scroll-based logo movement          |
+| File                                           | Responsibility                      |
+| ---------------------------------------------- | ----------------------------------- |
+| `public/logo/sherdev-mark.svg`                 | Source logo shape                   |
+| `src/components/three/Logo3D.jsx`              | 3D logo model and material settings |
+| `src/components/three/LogoLights.jsx`          | Lighting configuration              |
+| `src/components/three/NavLogoScene.jsx`        | Spinning navigation logo            |
+| `src/components/three/TravellingLogoScene.jsx` | Main travelling 3D logo scene       |
+| `src/hooks/useLogoScrollJourney.js`            | Scroll-based logo movement          |
 
 ### Logo Configuration
 
@@ -443,7 +443,3 @@ I enjoy building functional digital solutions, exploring creative interfaces, an
 ---
 
 \<p align="center">   \<strong>Sher!Dev\</strong>   \<br />   Code meets creativity.   \<br />   \<sub>Designed with purpose. Built with passion.\</sub> \</p>
-<<<<<<< HEAD
-=======
-ca, so it shows Arial instead.
->>>>>>> b23acc01359c64f5eddcc4fc4f754d3868d40a2b
