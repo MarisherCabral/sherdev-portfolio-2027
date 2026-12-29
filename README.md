@@ -443,3 +443,4 @@ I enjoy building functional digital solutions, exploring creative interfaces, an
 ---
 
 \<p align="center">   \<strong>Sher!Dev\</strong>   \<br />   Code meets creativity.   \<br />   \<sub>Designed with purpose. Built with passion.\</sub> \</p>
+   Code meets creativity.   \<br />   \<sub>Designed with purpose. Built with passion.\</sub> \</p>
