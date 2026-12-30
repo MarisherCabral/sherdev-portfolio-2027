@@ -9,8 +9,6 @@ import { useHeroWordmarkScroll } from '@/hooks/useHeroWordmarkScroll'
 import LogoAnchor from '@/components/ui/LogoAnchor'
 import SectionFade from '@/components/ui/SectionFade'
 import HeroImage from './HeroImage'
-import HeroIndexList from './HeroIndexList'
-import HeroPhases from './HeroPhases'
 import HeroTagline from './HeroTagline'
 import HeroWord from './HeroWord'
 
@@ -43,7 +41,7 @@ export default function Hero() {
           <HeroWord growOnScroll className="hidden origin-top-left lg:block">
             {hero.wordmark.top}
           </HeroWord>
-          <HeroTagline />
+          <HeroTagline className="lg:absolute lg:bottom-20 lg:left-[var(--spacing-gutter)] lg:max-w-[40vw]" />
         </div>
 
         <div className="relative flex flex-col gap-5">
@@ -52,7 +50,6 @@ export default function Hero() {
             className="size-[var(--hero-logo-size)] text-hero lg:absolute lg:inset-0 lg:m-auto"
           />
           <div className="relative py-6 text-hero lg:h-[var(--hero-logo-size)] lg:py-0">
-            <HeroPhases className="absolute inset-0" />
             <HeroWord className="text-center lg:hidden">
               {hero.wordmark.top}
               {hero.wordmark.bottom}
@@ -60,8 +57,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-auto lg:mt-0 lg:flex lg:items-end lg:justify-between">
-          <HeroIndexList className="lg:mb-14" />
+        <div className="mt-auto lg:mt-0 lg:flex lg:items-end lg:justify-end">
           <HeroWord
             growOnScroll
             className="hidden shrink-0 origin-bottom-right self-end pb-[0.1em] lg:block"

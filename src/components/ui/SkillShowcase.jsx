@@ -5,11 +5,14 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   siAngular, siBootstrap, siCss, siDart, siExpress, siFigma, siFlutter, siGit, siGithub, siHtml5, siInertia, siJavascript, siLaravel, siMongodb, siMysql, siNodedotjs, siPhp, siPostgresql, siPostman, siPrisma, siReact, siTailwindcss, siTypescript, siVuedotjs,
+  siNextdotjs, siNestjs, siPython, siFastapi, siOllama,
 } from 'simple-icons'
 import { skills } from '@/content/portfolio'
+import ScrollCards from './ScrollCards'
 
 const ICONS = {
   HTML: siHtml5, CSS: siCss, JavaScript: siJavascript, TypeScript: siTypescript,
+  'Next.js': siNextdotjs, NestJS: siNestjs, Python: siPython, FastAPI: siFastapi, Ollama: siOllama,
   React: siReact, Angular: siAngular, 'Vue.js': siVuedotjs, 'Tailwind CSS': siTailwindcss,
   Bootstrap: siBootstrap, 'Node.js': siNodedotjs, 'Express.js': siExpress, PHP: siPhp,
   Laravel: siLaravel, 'Inertia.js': siInertia, Flutter: siFlutter, Dart: siDart,
@@ -65,7 +68,7 @@ export default function SkillShowcase() {
   const release = () => (state.current.held = false)
 
   return (
-    <div className="mt-8">
+    <div className="mt-8 overflow-x-clip">
       <div className="flex flex-wrap gap-2">
         {['All', ...Object.keys(skills)].map((name) => (
           <button key={name} type="button" aria-pressed={name === group} onClick={() => setGroup(name)} className="chip">{name}</button>
@@ -102,14 +105,14 @@ export default function SkillShowcase() {
           ))}
         </div>
 
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-          {picked.map((name, i) => (
-            <li key={`${group}-${name}`} style={{ animationDelay: `${i * 25}ms` }} className="skill-tile">
+        <ScrollCards scatter className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+          {picked.map((name) => (
+            <li key={`${group}-${name}`} className="skill-tile scroll-card">
               <Icon name={name} />
               <span>{name}</span>
             </li>
           ))}
-        </ul>
+        </ScrollCards>
       </div>
     </div>
   )

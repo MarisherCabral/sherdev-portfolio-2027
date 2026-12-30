@@ -1,6 +1,7 @@
 // Home page
 
 import { existsSync } from 'node:fs'
+import Footer from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
 import SmoothScroll from '@/components/layout/SmoothScroll'
 import ChatPop from '@/components/ui/ChatPop'
@@ -30,6 +31,8 @@ export default function Home() {
         <Repos />
         <Contact hasResume={hasResume} />
       </main>
+
+      <Footer />
 
       <TravellingLogo />
       <Extras />

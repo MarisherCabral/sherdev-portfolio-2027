@@ -15,12 +15,12 @@ export default function Navbar() {
       </a>
 
       <nav aria-label="Main">
-        <ul className="flex gap-6">
+        <ul className="flex gap-3 text-[0.85rem] sm:gap-6 sm:text-base">
           {navigation.links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="type-body uppercase transition-colors duration-200 hover:text-secondary"
+                className="uppercase sm:type-body transition-colors duration-200 hover:text-secondary"
               >
                 {link.label}
               </a>

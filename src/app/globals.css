@@ -66,7 +66,7 @@
 
   /* Hero photo */
   --hero-image-x: 68%;
-  --hero-image-top: calc(9.6rem + 30.8vw);
+  --hero-image-top: calc(17rem + 30.8vw);
   --hero-image-height: 271vw;
   --hero-image-person-x: 47%;
   --hero-image-person-top: 12.5%;
@@ -84,7 +84,7 @@
 @media (width >= 64rem) {
   :root {
     --text-hero: clamp(4.5rem, min(21vw, calc(41svh - 4rem)), 25rem);
-    --text-hero-tagline: var(--text-h2);
+    --text-hero-tagline: min(3.2vw, 5.4svh);
 
     --hero-fade-start: 40%;
 
@@ -359,10 +359,8 @@ html:has(.showcase[open]) .cursor-dot { display: none; }
 .skill-ring-2 { inset: 18%; border-color: rgb(139 79 196 / 0.7); transform: rotateX(68deg) rotateY(28deg); }
 .skill-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 0.9rem; background: #faf8f5; color: #32104f; font-weight: 700; box-shadow: 0 8px 18px rgb(0 0 0 / 0.3); }
 .skill-icon svg { width: 60%; height: 60%; }
-.skill-tile { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.4rem; border-radius: 1rem; background: var(--card); font-size: 0.9rem; text-align: center; border: 1px solid transparent; transition: translate 0.2s, border-color 0.2s; }
+.skill-tile { display: grid; justify-items: center; gap: 0.5rem; padding: 0.9rem 0.4rem; border-radius: 1rem; background: var(--card); font-size: 0.9rem; text-align: center; border: 1px solid transparent; transition: translate 0.2s, border-color 0.3s, box-shadow 0.3s; }
 .skill-tile:hover { translate: 0 -6px; border-color: #d9a514; }
-@media (prefers-reduced-motion: no-preference) { .skill-tile { animation: tile-in 0.4s ease-out backwards; } }
-@keyframes tile-in { from { opacity: 0; transform: perspective(500px) rotateX(-45deg); } }
 
 /* ---------- Laptop and phone frames ---------- */
 
@@ -371,3 +369,60 @@ html:has(.showcase[open]) .cursor-dot { display: none; }
 .laptop::after { content: ''; position: absolute; left: -8%; right: -8%; top: calc(100% + 6px); height: 0.7rem; border-radius: 0 0 1rem 1rem; background: linear-gradient(#b9aec4, #6d6078); }
 .devices img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
 .phone { position: absolute; right: 2%; bottom: 3%; width: 23%; aspect-ratio: 390 / 844; overflow: hidden; border: 4px solid #0d0712; border-radius: 1.1rem; outline: 1px solid #7a4ab0; background: #190d25; }
+
+
+/* ---------- Scroll cards and process steps ---------- */
+
+.scroll-card { border: 2px solid transparent; transition: border-color 0.3s, box-shadow 0.3s; }
+.scroll-card.is-active { border-color: #d9a514; box-shadow: 0 18px 40px -18px rgb(217 165 20 / 0.65); }
+.step { display: flex; width: 100%; gap: 1rem; align-items: flex-start; padding: 0.85rem 1rem; text-align: left; cursor: pointer; border-radius: 1rem; border: 2px solid transparent; transition: background 0.3s, border-color 0.3s; }
+.step[aria-pressed='true'] { background: var(--card); border-color: #d9a514; }
+.step-number { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--card); font-weight: 700; }
+.step[aria-pressed='true'] .step-number { background: #d9a514; color: #32104f; }
+
+/* ---------- Project highlights and steps ---------- */
+
+.wins { display: grid; gap: 0.5rem; }
+.wins li { border-left: 4px solid #d9a514; border-radius: 0.5rem; background: var(--page); padding: 0.5rem 0.75rem; font-weight: 600; }
+.how { counter-reset: how; display: grid; }
+.how li { counter-increment: how; position: relative; display: grid; padding: 0 0 1rem 3rem; }
+.how li::before { content: counter(how); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #d9a514; color: #32104f; font-weight: 700; }
+.how li:not(:last-child)::after { content: ''; position: absolute; left: calc(1rem - 1px); top: 2.1rem; bottom: 0.1rem; border-left: 2px dashed #d9a514; }
+
+/* ---------- Ladder and process loop (follow the light and dark themes) ---------- */
+
+.ladder-box, .flow-box { border-radius: 1.5rem; background: var(--card); }
+.ladder-box { margin-top: 2rem; padding: 1rem 0; perspective: 900px; }
+.ladder { position: relative; display: flex; flex-direction: column-reverse; gap: 1.25rem; width: min(26rem, 82%); margin-inline: auto; padding: 1.25rem 1.5rem; transform: rotateX(8deg); }
+.ladder::before, .ladder::after { content: ''; position: absolute; top: 0; bottom: 0; width: 0.9rem; border-radius: 1rem; background: linear-gradient(90deg, #8a6508, #f0c75e 45%, #b8860b); }
+.ladder::before { left: 0; }
+.ladder::after { right: 0; }
+.rung { position: relative; z-index: 1; width: 100%; cursor: pointer; border-radius: 0.6rem; background: #5a2d8a; color: #faf8f5; padding: 0.8rem; font-weight: 700; box-shadow: 0 6px 0 #32104f; transition: background 0.2s, color 0.2s, scale 0.2s; }
+.rung[data-done] { background: #7a4ab0; }
+.rung[aria-current] { background: #d9a514; color: #190d25; box-shadow: 0 6px 0 #8a6508; scale: 1.05; }
+.flow-box { position: relative; container-type: inline-size; width: 100%; max-width: 30rem; aspect-ratio: 1; margin-inline: auto; }
+.flow-line { stroke: #7a4ab0; stroke-width: 0.6; opacity: 0.45; }
+.flow-line.lit { stroke: #d9a514; stroke-width: 1.4; opacity: 1; }
+.node { position: absolute; display: grid; place-items: center; width: 24%; aspect-ratio: 1; translate: -50% -50%; cursor: pointer; border-radius: 50%; padding: 0.25rem; background: #5a2d8a; color: #faf8f5; font-size: 3.4cqw; font-weight: 700; line-height: 1.15; text-align: center; box-shadow: 0 5px 0 #32104f; transition: background 0.2s, color 0.2s, scale 0.2s; }
+.node[data-state='done'] { background: #8a6508; }
+.node[data-state='on'] { background: #d9a514; color: #190d25; scale: 1.18; box-shadow: 0 0 0 4px var(--card), 0 0 0 7px #d9a514; }
+
+/* ---------- Light version of the hero ---------- */
+
+:root[data-theme='light'] #top {
+  --color-ink: #32104f;
+  --color-secondary: #8a6508;
+  --color-primary: #faf8f5;
+  --color-night: #faf8f5;
+  --hero-gradient: linear-gradient(90deg, #faf8f5 0%, #f1ebf5 45%, #d9cbe8 100%);
+  --hero-scrim: radial-gradient(ellipse 62% 64% at 100% 0%, rgb(250 248 245 / 0.7), transparent 100%);
+  color: var(--color-ink);
+}
+:root[data-theme='light'] #top * { text-shadow: none; }
+:root[data-theme='light'] #top .rounded-button.bg-secondary { background: #d9a514; color: #190d25; }
+:root[data-theme='light'] #top .rounded-button.border:hover { color: #faf8f5; }
+:root[data-theme='light']:not([data-scrolled]) header { color: #32104f; }
+/* A soft ivory glow keeps SHERDEV readable over the photo on phones */
+@media (width < 64rem) {
+  :root[data-theme='light'] #top .type-hero { text-shadow: 0 0 0.3rem #faf8f5, 0 0 0.6rem #faf8f5, 0 0 1rem #faf8f5; }
+}

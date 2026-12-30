@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import CaseDetails from '@/components/ui/CaseDetails'
 import Devices from '@/components/ui/Devices'
 import { projects } from '@/content/portfolio'
 
@@ -26,6 +27,9 @@ export default async function CaseStudy({ params }) {
           {p.images.map((src, i) => (
             <div key={src} className="rounded-2xl bg-primary-dark p-4"><Devices project={p} shot={i} lazy /></div>
           ))}
+        </div>
+        <div className="showcase-text mt-6 px-0!">
+          <CaseDetails project={p} />
         </div>
         <h2 className="type-h2 text-head mt-10">The problem</h2>
         <p className="mt-3">{p.problem}</p>

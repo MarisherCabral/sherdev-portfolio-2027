@@ -18,7 +18,7 @@ export const hero = {
 
   nameTag: {
     name: 'Marisher Cabral',
-    role: 'WEB DEVELOPER · CREATIVE PROBLEM SOLVER',
+    role: 'FULL-STACK DEVELOPER · UI/UX DESIGNER',
   },
 
   phases: [

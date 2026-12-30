@@ -3,7 +3,9 @@
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { projects } from '@/content/portfolio'
+import CaseDetails from '@/components/ui/CaseDetails'
 import Devices from '@/components/ui/Devices'
+import ScrollCards from '@/components/ui/ScrollCards'
 import Section from '@/components/ui/Section'
 
 const categories = ['All', ...new Set(projects.map((p) => p.category))]
@@ -31,7 +33,7 @@ export default function Work() {
 
   return (
     <Section id="work" className="bg-page text-fg">
-      <h2 className="type-h1 text-head">Selected work</h2>
+      <h2 className="type-h1 text-head">Featured Projects</h2>
       <div className="mt-8 flex flex-wrap items-center gap-2">
         {categories.map((c) => (
           <button key={c} type="button" aria-pressed={c === category} onClick={() => setCategory(c)} className="chip">{c}</button>
@@ -39,9 +41,9 @@ export default function Work() {
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search projects" aria-label="Search projects" className="field sm:ml-auto sm:w-64" />
       </div>
 
-      <ul className="mt-8 grid gap-6 md:grid-cols-2">
+      <ScrollCards className="mt-8 grid gap-6 md:grid-cols-2">
         {shown.map((p) => (
-          <li key={p.slug} className="reveal">
+          <li key={p.slug} className="scroll-card rounded-2xl">
             <button
               type="button"
               aria-haspopup="dialog"
@@ -56,7 +58,7 @@ export default function Work() {
             </button>
           </li>
         ))}
-      </ul>
+      </ScrollCards>
       {!shown.length && <p role="status" className="mt-6">No projects match. Try another search or category.</p>}
 
       <dialog
@@ -95,6 +97,7 @@ export default function Work() {
           <div className="showcase-text" data-lenis-prevent>
             <h3 id="showcase-title" className="type-h2 text-head">{active.title}</h3>
             <p>{active.summary}</p>
+            <CaseDetails project={active} />
             <h4>The problem</h4>
             <p>{active.problem}</p>
             <h4>How it solves it</h4>
